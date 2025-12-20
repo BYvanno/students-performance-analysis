@@ -53,7 +53,8 @@ export const getStudentPerformance = async (req, res) => {
         // 3. Call ML API
         let prediction = null;
         try {
-            const mlResponse = await axios.post('http://localhost:8000/predict', avgStats);
+            const mlServiceUrl = process.env.ML_SERVICE_URL || 'http://localhost:8000';
+            const mlResponse = await axios.post(`${mlServiceUrl}/predict`, avgStats);
             prediction = mlResponse.data;
 
             // 4. Save Prediction
@@ -138,7 +139,8 @@ export const addGrade = async (req, res) => {
 
         // Call ML API
         try {
-            const mlResponse = await axios.post('http://localhost:8000/predict', {
+            const mlServiceUrl = process.env.ML_SERVICE_URL || 'http://localhost:8000';
+            const mlResponse = await axios.post(`${mlServiceUrl}/predict`, {
                 attendance: avgStats.attendance,
                 assignment: avgStats.assignment,
                 quiz: avgStats.quiz,
